@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXORA - Create Account</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f6f5f0;
+      font-family: 'Inter', sans-serif;
+      color: #1a1f1c;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      max-width: 1140px;
+      width: 100%;
+    }
+
+    /* Left Image Card */
+    .image-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 720px;
+      display: flex;
+      align-items: flex-end;
+      padding: 48px 42px;
+      background-color: #2b3032;
+    }
+
+    .image-card img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+    }
+
+    /* Dark gradient overlay for text readability */
+    .image-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(20, 25, 25, 0.25) 0%,
+        rgba(20, 25, 25, 0.45) 50%,
+        rgba(15, 18, 18, 0.90) 100%
+      );
+      z-index: 2;
+    }
+
+    .image-content {
+      position: relative;
+      z-index: 3;
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .image-subtitle {
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .image-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      line-height: 1.12;
+      font-weight: 500;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .image-desc {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 400;
+      margin-bottom: 26px;
+    }
+
+    .perks-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 20px;
+    }
+
+    .perks-list li {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .perks-list li::before {
+      content: "✓";
+      font-size: 11px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Right Form Card */
+    .form-card {
+      background-color: #ffffff;
+      border: 1px solid #e6e4dd;
+      border-radius: 10px;
+      padding: 48px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 500;
+      color: #141917;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .form-header p {
+      font-size: 15px;
+      color: #2c3531;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #1e2421;
+      margin-bottom: 7px;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="tel"],
+    .form-group input[type="password"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #e2e0d8;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: #1a1f1c;
+      background-color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input::placeholder {
+      color: #7c827e;
+    }
+
+    .form-group input:focus {
+      border-color: #141917;
+    }
+
+    /* Password Wrapper with Toggle */
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 44px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      color: #6e7571;
+      padding: 4px;
+    }
+
+    .toggle-password:hover {
+      color: #141917;
+    }
+
+    /* Password Strength Meter */
+    .strength-meter {
+      margin-top: 6px;
+      height: 4px;
+      background: #eeece5;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    .strength-text {
+      font-size: 10.5px;
+      color: #7c827e;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Checkboxes (Terms & Newsletter) */
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: #141917;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-group label {
+      font-size: 12.5px;
+      color: #4a524e;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .checkbox-group label a {
+      color: #141917;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Sign Up Button */
+    .btn-signup {
+      width: 100%;
+      background-color: #141917;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-signup:hover {
+      background-color: #29332e;
+    }
+
+    .signin-link {
+      text-align: center;
+      font-size: 12.5px;
+      color: #6e7571;
+      margin-top: 20px;
+    }
+
+    .signin-link a {
+      color: #141917;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-left: 4px;
+    }
+
+    .signin-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 960px) {
+      .container {
+        grid-template-columns: 1fr;
+        max-width: 540px;
+      }
+
+      .image-card {
+        min-height: 380px;
+        padding: 32px;
+      }
+
+      .image-title {
+        font-size: 34px;
+      }
+
+      .form-card {
+        padding: 36px 28px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Left Image Section -->
+    <div class="image-card">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80" alt="LUXORA Shopping Experience">
+      
+      <div class="image-content">
+        <span class="image-subtitle">JOIN LUXORA</span>
+        <h2 class="image-title">Your style journey<br>starts here.</h2>
+        <p class="image-desc">Create an account for a tailored shopping experience and faster checkout.</p>
+        
+        <ul class="perks-list">
+          <li>Exclusive member-only collections & offers</li>
+          <li>Free express delivery on your first order</li>
+          <li>Save your favourite items & wishlist</li>
+          <li>Track orders and manage returns easily</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right Signup Form Section -->
+    <div class="form-card">
+      <div class="form-header">
+        <h1>Create account</h1>
+        <p>Join LUXORA to enjoy a personalised fashion experience.</p>
+      </div>
+
+      <form id="signupForm" onsubmit="handleSignup(event)">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullname">FULL NAME</label>
+          <input type="text" id="fullname" placeholder="e.g. Ayesha Rahman" required>
+        </div>
+
+        <!-- Email & Contact No -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">EMAIL ADDRESS</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact">CONTACT NO.</label>
+            <input type="tel" id="contact" placeholder="+880 1XXX-XXXXXX" pattern="[0-9+\-\s]{7,18}" required>
+          </div>
+        </div>
+
+        <!-- Password & Confirm Password -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">PASSWORD</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" placeholder="Min. 8 characters" minlength="8" required oninput="checkStrength()">
+              <button type="button" class="toggle-password" onclick="togglePass('password', this)" aria-label="Show password">👁</button>
+            </div>
+            <div class="strength-meter">
+              <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <span class="strength-text" id="strengthText">Use 8+ chars with letters & numbers</span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">CONFIRM PASSWORD</label>
+            <div class="password-wrapper">
+              <input type="password" id="confirmPassword" placeholder="Re-enter password" minlength="8" required>
+              <button type="button" class="toggle-password" onclick="togglePass('confirmPassword', this)" aria-label="Show password">👁</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms & Newsletter -->
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">
+            I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a> of LUXORA.
+          </label>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="newsletter" checked>
+          <label for="newsletter">
+            Send me exclusive offers, new arrivals, and style updates via email & SMS.
+          </label>
+        </div>
+
+        <button type="submit" class="btn-signup">CREATE ACCOUNT &rarr;</button>
+      </form>
+
+      <p class="signin-link">Already have an account? <a href="#">Sign In</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Show / Hide Password
+    function togglePass(id, btn) {
+      const input = document.getElementById(id);
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        input.type = "password";
+        btn.textContent = "👁";
+      }
+    }
+
+    // Password Strength Meter
+    function checkStrength() {
+      const pass = document.getElementById("password").value;
+      const bar = document.getElementById("strengthBar");
+      const text = document.getElementById("strengthText");
+
+      let score = 0;
+      if (pass.length >= 8) score++;
+      if (/[A-Z]/.test(pass)) score++;
+      if (/[0-9]/.test(pass)) score++;
+      if (/[^A-Za-z0-9]/.test(pass)) score++;
+
+      if (pass.length === 0) {
+        bar.style.width = "0%";
+        text.textContent = "Use 8+ chars with letters & numbers";
+        text.style.color = "#7c827e";
+      } else if (score <= 1) {
+        bar.style.width = "30%";
+        bar.style.backgroundColor = "#d9534f";
+        text.textContent = "Weak password";
+        text.style.color = "#d9534f";
+      } else if (score === 2) {
+        bar.style.width = "60%";
+        bar.style.backgroundColor = "#f0ad4e";
+        text.textContent = "Medium password";
+        text.style.color = "#c98a1a";
+      } else {
+        bar.style.width = "100%";
+        bar.style.backgroundColor = "#2e7d32";
+        text.textContent = "Strong password";
+        text.style.color = "#2e7d32";
+      }
+    }
+
+    // Form Submit Validation
+    function handleSignup(e) {
+      e.preventDefault();
+
+      const pass = document.getElementById("password").value;
+      const confirm = document.getElementById("confirmPassword").value;
+
+      if (pass !== confirm) {
+        alert("Passwords do not match! Please re-enter.");
+        return;
+      }
+
+      alert("Account created successfully! (Demo only — connect a backend for real signup.)");
+    }
+  </script>
+
+</body>
+</html>
